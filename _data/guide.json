@@ -1,0 +1,240 @@
+[
+  {
+    "label": "We’re doing too much by hand",
+    "icon": "M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h4",
+    "question": "Where is your team spending the most time?",
+    "example": "When an estimate becomes a job, your team could start with the details the customer already approved.",
+    "choices": [
+      [
+        "Entering the same information repeatedly",
+        "Enter it once",
+        "I’ll trace one piece of information through your day. If an address gets typed into three systems, we could capture it on the first form and send it to the other two automatically."
+      ],
+      [
+        "Preparing estimates and invoices",
+        "Turn an estimate into a draft invoice",
+        "We could build a quoting tool around your rates and materials. Once the customer approves the estimate, your team could adjust the final quantities and review the invoice before it goes out."
+      ],
+      [
+        "Scheduling and coordinating work",
+        "Give everyone the same schedule",
+        "I’d start with the last time two jobs competed for the same crew. A shared calendar could flag conflicts and show each person where they need to be when a job moves."
+      ],
+      [
+        "Creating reports and tracking numbers",
+        "Get Friday’s report ready by Friday",
+        "Show me the spreadsheets you pull together each week. I can automate the recurring calculations and flag missing figures so you can review exceptions before sharing the report."
+      ],
+      [
+        "Moving work between team members",
+        "Make the next step clear",
+        "We could turn one handoff into a simple checklist. When a technician marks a job complete, the office would get the photos, hours and parts list it needs to bill the job."
+      ],
+      [
+        "Something else",
+        "Start with one repetitive task",
+        "Walk me through the last time you did it. I’ll help you separate the routine steps from the judgment calls and pick one small change we can test against the time it takes today."
+      ]
+    ]
+  },
+  {
+    "label": "Our information is everywhere",
+    "icon": "M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2H3z M3 11h19l-3 9H5z",
+    "question": "What’s hardest to find or keep organized?",
+    "example": "A job number could bring up the latest drawings, the approved price and the name of the person handling the work.",
+    "choices": [
+      [
+        "Documents and files",
+        "Find the right version first",
+        "I can help organize files around the way you look for them. For example, a job folder could put approved plans up front, keep earlier drafts separate and give the crew access to the latest copy."
+      ],
+      [
+        "Job and project status",
+        "See which jobs need attention",
+        "We could set up a shared view of active jobs with the person responsible, the next deadline and what’s holding each job up. Your morning check-in could start with the exceptions."
+      ],
+      [
+        "Internal knowledge and procedures",
+        "Put hard-won knowledge within reach",
+        "I’d sit with the person everyone goes to for answers. Together we could turn one tricky process into a searchable guide and see whether a new hire can follow it independently."
+      ],
+      [
+        "Inventory and equipment",
+        "Know what’s available and where",
+        "A simple equipment register could let staff scan a tag when a tool leaves the shop. Before buying another one, you could see who has it and when it’s due back."
+      ],
+      [
+        "Business performance and financial data",
+        "Get numbers you can explain",
+        "I’ll help reconcile how your sales and accounting tools define a completed sale. We could build an owner’s dashboard that distinguishes estimates, invoices and money received."
+      ],
+      [
+        "Something else",
+        "Give each record a home",
+        "Bring an example of something your team struggled to find. I can map where copies live, help you decide which one to trust and make it clear who keeps it current."
+      ]
+    ]
+  },
+  {
+    "label": "Our software isn’t keeping up",
+    "icon": "M3 4h18v16H3z M3 9h18 M7 6.5h.1 M10 6.5h.1 M8 13h4 M8 16h8",
+    "question": "Where is your software getting in the way?",
+    "example": "If your scheduling tool can’t see what’s in stock, a small connection could save a trip back to the shop.",
+    "choices": [
+      [
+        "Our tools don’t talk to each other",
+        "Connect two parts of the job",
+        "I’ll check what your tools can share. We could test one link, like reserving stock when an order is accepted, and make sure staff can spot any orders that fail to sync."
+      ],
+      [
+        "We’re missing features we need",
+        "Fill the gap in your workflow",
+        "Show me the workaround your team uses today. If your quoting software can’t handle custom sizes, a separate calculator could do the math and return the price to your quote."
+      ],
+      [
+        "We’re spending too much on software",
+        "See what each subscription earns you",
+        "I can compare actual use with your renewal bills, find overlapping features and lay out what you’d save or lose by changing plans before the next renewal."
+      ],
+      [
+        "Our team struggles to use it",
+        "Make a common task easier",
+        "I’d watch a team member complete a routine task. We could try a simpler screen, better defaults or a short walkthrough and measure whether people need less help."
+      ],
+      [
+        "We’re ready for a new solution",
+        "Design around how you work today",
+        "I’ll help define what a new system needs to do, then prototype one real job from start to finish. We can decide separately which historical records need to come along."
+      ],
+      [
+        "Something else",
+        "Pinpoint the sticking point",
+        "Bring a recent example of work that stalled. I can help you test whether a change in settings, a different tool or a small custom addition would solve it."
+      ]
+    ]
+  },
+  {
+    "label": "We’re growing or starting something new",
+    "icon": "M3 19h18 M5 15l5-5 4 3 7-9 M15 4h6v6",
+    "question": "What are you preparing for?",
+    "example": "Opening a second location is a good time to decide what each site handles and what the whole business needs to see.",
+    "choices": [
+      [
+        "Starting a new business",
+        "Get ready for your first order",
+        "I can map the steps from your first inquiry to payment, choose a few tools that work together and run a sample order with you before opening day."
+      ],
+      [
+        "Growing our team",
+        "Help new hires get started",
+        "We could create a first-week guide with role-specific tasks, examples and a clear person to ask for help. I’d test it with your next hire and refine the parts that slow them down."
+      ],
+      [
+        "Opening another location",
+        "Run two locations from one schedule",
+        "We could give each location its own job queue and let you see available capacity across both. I’d test what happens when a team member or job moves between sites."
+      ],
+      [
+        "Handling more business",
+        "Find the limit before you hit it",
+        "I’ll follow a busy day’s orders through your team. If approvals are piling up, we could route routine orders automatically and put only unusual ones in front of a manager."
+      ],
+      [
+        "Launching a new product or service",
+        "Try the new offer with a small group",
+        "We could build a simple ordering page and a way to fulfill the first few requests. Early customers can tell us where the process needs work before you invest in a wider launch."
+      ],
+      [
+        "Bringing work in-house",
+        "Take ownership one task at a time",
+        "I can help list the accounts, files and skills your team needs from a vendor. We’d plan a supervised handoff and have your staff run one full cycle before taking over."
+      ],
+      [
+        "Something else",
+        "Plan for the change ahead",
+        "Tell me what’s changing and when. I’ll help you work backward from that date to a list of decisions, owners and a rehearsal for the first day."
+      ]
+    ]
+  },
+  {
+    "label": "We need something built",
+    "icon": "M12 2l10 5-10 5L2 7z M2 12l10 5 10-5 M2 17l10 5 10-5",
+    "question": "What do you have in mind?",
+    "example": "A custom tool can start small. A cabinet shop might need just one screen that turns a set of measurements into a materials list.",
+    "choices": [
+      [
+        "A website for our business",
+        "Help customers take the next step",
+        "I can build a website around the first decision a customer makes. For a local contractor, that might mean showing past work, checking the service area and requesting an estimate in one visit."
+      ],
+      [
+        "A place for customers to manage requests",
+        "Give customers a window into their work",
+        "We could build a secure portal where customers submit requests, attach documents and check progress. Your team could manage those requests in a shared queue."
+      ],
+      [
+        "A tool for our employees",
+        "Build around the people doing the job",
+        "I’d work alongside one employee to prototype the screen they need most. A field technician could record measurements and photos on a phone and leave the office with a complete job record."
+      ],
+      [
+        "A way to connect our existing systems",
+        "Build a reliable connection",
+        "I can build a connector that turns an online order into a fulfillment request. We’d test duplicate orders, cancellations and outages so your team has a way to recover when something goes wrong."
+      ],
+      [
+        "A new software product",
+        "Put a working idea in someone’s hands",
+        "We’ll choose the one thing a first customer needs to accomplish. I can build a working prototype, help test it with potential users and scope a first release around what we learn."
+      ],
+      [
+        "Something else",
+        "Sketch the first working version",
+        "Bring a rough idea, a spreadsheet or even a paper form. I’ll help you turn it into a sketch of what someone would see, what they could do and what it would take to build."
+      ]
+    ]
+  },
+  {
+    "label": "We need guidance",
+    "icon": "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M16.5 7.5l-3 6-6 3 3-6z",
+    "question": "Where would a second opinion help?",
+    "example": "Before you hire your first developer, I can help you spell out what they’ll own and what support they’ll need.",
+    "choices": [
+      [
+        "Building our first development team",
+        "Make the first hire count",
+        "I’ll work backward from what you need to ship in the first six months. Together we can define the first role, design a practical interview and plan how your new developer will get feedback and support."
+      ],
+      [
+        "Improving how our development team works",
+        "Get useful feedback sooner",
+        "I can follow one change from request to release. If reviews stall because nobody can try the work, I can help your developers create a live preview for each change and show reviewers how to use it."
+      ],
+      [
+        "Where to start with technology",
+        "Choose what to tackle first",
+        "I’ll talk with the people doing the work and list the problems that cost them time. You’ll get a short plan ranked by likely benefit, effort and what needs to happen first."
+      ],
+      [
+        "Choosing the right software",
+        "Compare tools on a real task",
+        "We could take the same tricky order through two product trials. I’ll help compare the steps, recurring costs and support each option needs so you can choose with confidence."
+      ],
+      [
+        "Reviewing a vendor or proposal",
+        "Know what you’re signing up for",
+        "I can review a proposal for unclear responsibilities, ongoing fees and who owns the data. You’ll have specific questions to put to the vendor before you commit."
+      ],
+      [
+        "Deciding whether to buy or build",
+        "Compare the full cost of both paths",
+        "I can weigh a product subscription and its workarounds against the cost of building, running and maintaining your own tool. I’ll explain which option I’d choose and what could change my mind."
+      ],
+      [
+        "Something else",
+        "Talk through a decision",
+        "Tell me what you’re weighing and what’s at stake. I can help separate assumptions from facts and identify one practical way to test the biggest unknown."
+      ]
+    ]
+  }
+]

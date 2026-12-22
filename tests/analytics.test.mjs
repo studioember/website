@@ -205,8 +205,8 @@ test("GA page URLs retain only validated landing attribution with decoding and c
   const stored = a.storage.get("ember-interest-v1");
   assert.doesNotMatch(stored, /gclid|gbraid|wbraid|gad_|secret|private/);
   const b = booking(a.window.emberAnalytics.campaign);
-  b.scripts[0].onload();
-  for (const value of [b.link.href, b.attributes["data-cal-config"]]) {
+
+  for (const value of [b.link.href, JSON.stringify(b.config)]) {
     assert.doesNotMatch(value, /gclid|gbraid|wbraid|gad_|secret|private/);
     assert.match(value, /utm_campaign/);
   }
@@ -372,47 +372,55 @@ test("topic exposure requires sustained foreground visibility and deduplicates",
 
 function booking(campaign = { utm_source: "newsletter" }) {
   const scripts = [],
-    attributes = {},
     listeners = {},
     events = [];
   const link = {
     href: "https://cal.com/nathan-grey/studioember",
-    setAttribute: (key, value) => {
-      attributes[key] = value;
-    },
     addEventListener: (key, fn) => {
       listeners[key] = fn;
     },
   };
+  const fallback = {};
+  const element = {
+    replaceChildren() {},
+    closest() {},
+    focus() {},
+    querySelector: (selector) =>
+      selector === "[data-fallback]" ? fallback : element,
+  };
   const document = {
-    querySelectorAll: (s) => (s === "[data-booking]" ? [link] : []),
-    body: {},
-    addEventListener: () => {},
+    querySelector: (selector) => (selector === "#questions" ? null : element),
+    querySelectorAll: (selector) =>
+      selector === "[data-booking]" ? [link] : [],
     createElement: () => ({}),
-    head: { appendChild: (s) => scripts.push(s) },
+    head: { appendChild: (script) => scripts.push(script) },
   };
   const window = {
     document,
+    addEventListener() {},
+    scrollTo() {},
     location: { search: "?email=private@example.com&utm_source=newsletter" },
-    emberAnalytics: {
-      campaign,
-      bookingComplete: () => events.push("lead"),
-    },
+    emberAnalytics: { campaign, bookingComplete: () => events.push("lead") },
   };
-  const context = {
-    window,
-    document,
-    URL,
-    MutationObserver: class {
-      observe() {}
-    },
-  };
+  const context = { window, document, URL, history: { pushState() {} } };
   Object.defineProperty(context, "Cal", { get: () => window.Cal });
   vm.runInNewContext(read("assets/js/booking.js"), context);
-  const callback = window.Cal.ns.studioember.q.find(
+  assert.equal(scripts.length, 0);
+  let prevented = 0;
+  listeners.click({ ctrlKey: true, preventDefault: () => prevented++ });
+  assert.equal(scripts.length, 0);
+  listeners.click({ preventDefault: () => prevented++ });
+  assert.equal(prevented, 1);
+  assert.equal(scripts.length, 1);
+  const queue = window.Cal.ns.studioember.q;
+  const callback = queue.find(
     (args) => args[0] === "on" && args[1].action === "bookingSuccessfulV2",
   )[1].callback;
-  return { window, scripts, attributes, listeners, events, callback, link };
+  const { config, calLink } = queue.find((args) => args[0] === "inline")[1];
+  assert.equal(calLink, "nathan-grey/studioember");
+  assert.equal(config.project, undefined);
+  assert.equal(fallback.href, link.href);
+  return { window, config, events, callback, link };
 }
 
 test("Cal retains direct fallback, passes only public campaigns, and preserves modified clicks", () => {
@@ -421,17 +429,8 @@ test("Cal retains direct fallback, passes only public campaigns, and preserves m
     b.link.href,
     "https://cal.com/nathan-grey/studioember?utm_source=newsletter",
   );
-  assert.equal(b.listeners.click, undefined);
   assert.equal(b.window.Cal.config.forwardQueryParams, false);
-  b.scripts[0].onload();
-  assert.equal(
-    JSON.parse(b.attributes["data-cal-config"]).utm_source,
-    "newsletter",
-  );
-  let prevented = 0;
-  b.listeners.click({ preventDefault: () => prevented++ });
-  b.listeners.click({ ctrlKey: true, preventDefault: () => prevented++ });
-  assert.equal(prevented, 1);
+  assert.equal(b.config.utm_source, "newsletter");
 });
 
 test("only a valid, unique Cal completion is counted; booking payload never enters analytics", () => {
