@@ -8,43 +8,28 @@ test("built SEO describes only current services and each page has its own canoni
   const html = read("output/site/index.html");
   assert.match(
     html,
-    /<title>Cloud-Native Consulting &amp; Kubernetes Platforms \| Studio Ember<\/title>/,
+    /<title>Small Business Technology Consulting and Custom Software \| Studio Ember<\/title>/,
   );
   assert.match(html, /rel="canonical" href="https:\/\/studioember.com\/"/);
   const structured = JSON.parse(
     html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
   );
-  assert.equal(
-    structured["@graph"].filter((item) => item["@type"] === "Service").length,
-    2,
+  const services = structured["@graph"].filter(
+    (item) => item["@type"] === "Service",
   );
-  for (const route of [
-    "planning",
-    "implementation",
-    "about",
-    "deliverables",
-    "kubernetes-consulting",
-  ]) {
-    const page = read(`output/site/${route}/index.html`);
-    assert.match(
-      page,
-      new RegExp(`rel="canonical" href="https://studioember.com/${route}/"`),
-    );
-    const pageSchema = JSON.parse(
-      page.match(
-        /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
-      )[1],
-    );
-    assert.ok(
-      pageSchema["@graph"].some(
-        (item) =>
-          [item["@type"]].flat().includes("WebPage") &&
-          item.url === `https://studioember.com/${route}/`,
-      ),
-    );
-  }
+  assert.deepEqual(
+    services.map((service) => service.name),
+    [
+      "Technology consulting",
+      "Workflow automation",
+      "Custom software development",
+    ],
+  );
+  assert.ok(
+    services.every((service) => service.url === "https://studioember.com/"),
+  );
   const sitemap = read("output/site/sitemap.xml");
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 6);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 2);
   assert.ok(sitemap.includes("<loc>https://studioember.com/</loc>"));
   assert.ok(
     read("output/site/robots.txt").includes(
@@ -93,11 +78,7 @@ test("every published page has unique metadata, one H1, and consistent social UR
       );
       assert.match(html, /aria-label="Breadcrumb"/);
     }
-    if (["/planning/", "/implementation/"].includes(url)) {
-      const service = graph.find((node) => node["@type"] === "Service");
-      assert.equal(page.mainEntity["@id"], service["@id"]);
-      assert.equal(service.url, page.url);
-    }
+    assert.equal(page.url, `https://studioember.com${url}`);
     if (url === "/about/") {
       const person = graph.find((node) => node["@type"] === "Person");
       assert.equal(person.name, "Nathan Grey");

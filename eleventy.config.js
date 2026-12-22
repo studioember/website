@@ -52,21 +52,24 @@ export default async function (eleventyConfig) {
     const organization = `${home}#organization`;
     const person = `${home}about/#nathan-grey`;
     const route = routes.find((route) => route.url === page.url);
-    const serviceId = ["/planning/", "/implementation/"].includes(page.url)
-      ? page.url.split("/")[1]
-      : null;
     const services = [
       {
-        id: "planning",
-        name: "Cloud-native planning and team enablement",
+        id: "advice",
+        name: "Technology consulting",
         description:
-          "Scoped advisory work covering assessment, architecture, roadmaps, workshops, and team instruction.",
+          "Software selection, vendor evaluation and development team guidance.",
       },
       {
-        id: "implementation",
-        name: "Private Kubernetes platform implementation",
+        id: "integration",
+        name: "Workflow automation",
         description:
-          "Scoped client-owned platform builds with validation, documentation, and operating handoff.",
+          "Connect existing tools and simplify everyday business processes.",
+      },
+      {
+        id: "build",
+        name: "Custom software development",
+        description:
+          "Websites, customer portals, internal tools and new software products.",
       },
     ];
     return {
@@ -108,9 +111,6 @@ export default async function (eleventyConfig) {
           description,
           isPartOf: { "@id": `${home}#website` },
           about: { "@id": page.url === "/about/" ? person : organization },
-          ...(serviceId
-            ? { mainEntity: { "@id": `${home}#service-${serviceId}` } }
-            : {}),
           ...(page.url === "/about/" ? { mainEntity: { "@id": person } } : {}),
           ...(page.url !== "/"
             ? { breadcrumb: { "@id": `${url}#breadcrumb` } }
@@ -139,17 +139,14 @@ export default async function (eleventyConfig) {
               },
             ]
           : []),
-        ...(page.url === "/"
-          ? services
-          : services.filter((service) => page.url === `/${service.id}/`)
-        ).map((service) => ({
+        ...(page.url === "/" ? services : []).map((service) => ({
           "@type": "Service",
           "@id": `${home}#service-${service.id}`,
           name: service.name,
           description: service.description,
           serviceType: service.name,
           provider: { "@id": organization },
-          url: `${site.url}/${service.id}/`,
+          url: home,
         })),
       ],
     };

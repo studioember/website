@@ -1,21 +1,12 @@
 <header data-analytics-location="header" class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Studio Ember home"
-      ><img
-        src="/assets/img/logo-clear-small.png"
-        alt=""
-        width="40"
-        height="40"
-      /><span>studio ember<span class="brand-dot">.</span></span></a
-    >
+    <a class="brand" href="/" aria-label="Studio Ember home">
+      <img src="/assets/img/logo-clear-small.png" alt="" width="42" height="42">
+      <span>studio ember<span class="brand-dot">.</span></span>
+    </a>
     <nav aria-label="Main navigation">
-      <a href="/planning/"{% if page.url == '/planning/' %} aria-current="page"{% endif %}>Planning</a>
-      <a href="/implementation/"{% if page.url == '/implementation/' %} aria-current="page"{% endif %}>Implementation</a>
-      <a href="/deliverables/"{% if page.url == '/deliverables/' %} aria-current="page"{% endif %}>Deliverables</a>
-      <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+      <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About me</a>
+      <a class="button" href="{{ landing.bookingUrl }}" data-booking>Book a call <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="button button-small" href="{{ landing.bookingUrl }}" data-booking
-      >Book discovery <span aria-hidden="true">↗</span></a
-    >
   </div>
 </header>
